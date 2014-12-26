@@ -1,4 +1,4 @@
-完成XMPP服务端连接的代码片段如下所示：
+XMPP服务端连接代码片段如下：
  public void conServer() {
         Log.d(ACTIVITY_TAG, "系统初始化开始...");
         SmackAndroid.init(this);
