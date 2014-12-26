@@ -7,5 +7,4 @@
  config.setReconnectionAllowed(false);
  config.setSendPresence(true);
  config.setDebuggerEnabled(true);
- 
  XMPPConnection conn = new XMPPTCPConnection(config);
