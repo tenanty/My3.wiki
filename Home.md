@@ -1,5 +1,5 @@
 如果要更新应用程序中的UI元素，则必须在主线程中进行，否则会出现异常
-`public Handler handler = new Handler() {
+`    public Handler handler = new Handler() {
         @Override
         public void handleMessage(android.os.Message msg) {
             Log.d(ACTIVITY_TAG, "进入handleMessage" + msg.what);
