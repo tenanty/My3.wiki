@@ -2,7 +2,6 @@
  public void conServer() {
         Log.d(ACTIVITY_TAG, "系统初始化开始...");
         SmackAndroid.init(this);
-
         config = new ConnectionConfiguration("10.130.24.220", 5222);
         SASLAuthentication.supportSASLMechanism("PLAN", 0);
         config.setSecurityMode(ConnectionConfiguration.SecurityMode.disabled);
@@ -41,7 +40,6 @@
                     });
                 }
             });
-
             Log.d(ACTIVITY_TAG, "系统初始化结束...");
         } catch (SmackException e) {
             e.printStackTrace();
