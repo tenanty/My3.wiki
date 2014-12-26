@@ -1,0 +1,11 @@
+完成相关信息的初始化
+ SmackAndroid.init(this);
+ config = new ConnectionConfiguration("10.130.24.220", 5222);
+ SASLAuthentication.supportSASLMechanism("PLAN", 0);
+ config.setSecurityMode(ConnectionConfiguration.SecurityMode.disabled);
+ config.setCompressionEnabled(false);
+ config.setReconnectionAllowed(false);
+ config.setSendPresence(true);
+ config.setDebuggerEnabled(true);
+ 
+ XMPPConnection conn = new XMPPTCPConnection(config);
