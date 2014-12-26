@@ -1,10 +1,53 @@
-完成相关信息的初始化
- SmackAndroid.init(this);
- config = new ConnectionConfiguration("10.130.24.220", 5222);
- SASLAuthentication.supportSASLMechanism("PLAN", 0);
- config.setSecurityMode(ConnectionConfiguration.SecurityMode.disabled);
- config.setCompressionEnabled(false);
- config.setReconnectionAllowed(false);
- config.setSendPresence(true);
- config.setDebuggerEnabled(true);
- XMPPConnection conn = new XMPPTCPConnection(config);
+完成XMPP服务端连接的代码片段如下所示：
+ public void conServer() {
+        Log.d(ACTIVITY_TAG, "系统初始化开始...");
+        SmackAndroid.init(this);
+
+        config = new ConnectionConfiguration("10.130.24.220", 5222);
+        SASLAuthentication.supportSASLMechanism("PLAN", 0);
+        config.setSecurityMode(ConnectionConfiguration.SecurityMode.disabled);
+        config.setCompressionEnabled(false);
+        config.setReconnectionAllowed(false);
+        config.setSendPresence(true);
+        config.setDebuggerEnabled(true);
+        XMPPConnection conn = new XMPPTCPConnection(config);
+        try {
+            conn.connect();//连接
+            conn.login("y1", "y1");//登陆
+            Log.d(ACTIVITY_TAG, "授权状态：" + conn.isAuthenticated());
+            Log.d(ACTIVITY_TAG, "连接状态：" + conn.isConnected());
+            Chat chat = ChatManager.getInstanceFor(conn).createChat("y1", new MessageListener() {
+                @Override
+                public void processMessage(Chat chat, Message message) {
+                    Log.d(ACTIVITY_TAG, "获取消息：" + message);
+                    Log.d(ACTIVITY_TAG, "message.getBody():" + message.getBody());
+                    Toast.makeText(MainActivity.this, message.getBody(), Toast.LENGTH_SHORT).show();
+                }
+            });
+            ChatManager.getInstanceFor(conn).addChatListener(new ChatManagerListener() {
+                @Override
+                public void chatCreated(Chat chat, boolean b) {
+                    chat.addMessageListener(new MessageListener() {
+                        @Override
+                        public void processMessage(Chat chat, final Message message) {
+                            Log.d(ACTIVITY_TAG, "xxReceived From [" + message + "] message:" + message.getBody());
+                                    android.os.Message msg = new android.os.Message();
+                                    msg.what = UPDATE_MESSAGE;
+                                    Bundle data = new Bundle();
+                                    data.putString("message", message.getBody());
+                                    msg.setData(data);
+                                    handler.sendMessage(msg);
+                        }
+                    });
+                }
+            });
+
+            Log.d(ACTIVITY_TAG, "系统初始化结束...");
+        } catch (SmackException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        } catch (XMPPException e) {
+            e.printStackTrace();
+        }
+    }
