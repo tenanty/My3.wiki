@@ -15,3 +15,10 @@
          }
     }
  };
+子线程调用处理逻辑
+ android.os.Message msg = new android.os.Message();
+ msg.what = UPDATE_MESSAGE;
+ Bundle data = new Bundle();
+ data.putString("message", message.getBody());
+ msg.setData(data);
+ handler.sendMessage(msg);
