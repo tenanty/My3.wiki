@@ -1,4 +1,4 @@
-如果要更新应用程序中的UI元素，则必须在主线程中进行，否则会出现异常
+如果要更新应用程序中的UI元素，则必须在主线程中进行，否则会出现异常，如下所示，在Activity中增加一个Handler属性，并覆盖handleMessage方法，再方法内完成更新UI界面
 
  public Handler handler = new Handler() {
   @Override
@@ -15,7 +15,7 @@
          }
     }
  };
-子线程调用处理逻辑
+子线程获取到相应事件需要修改界面元素时，构建android.os.Message对象，将需要传递的参数保存其中，并调用handler的sendMessage方法，触发handler对象的handleMessage方法的执行
  android.os.Message msg = new android.os.Message();
  msg.what = UPDATE_MESSAGE;
  Bundle data = new Bundle();
