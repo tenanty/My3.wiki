@@ -1,1 +1,6 @@
-Android的IDE工具：studio64
+Android的IDE工具
+<hr>
+工具名：studio64<br>
+下载地址：https://dl.google.com/dl/android/studio/install/1.0.0-rc1/android-studio-ide-135.1598475-windows.exe<br>
+需要使用翻墙工具才能下载
+
